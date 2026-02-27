@@ -1,0 +1,22 @@
+.flex{
+    display: flex;
+}
+.acen{
+    align-items: center;
+}
+.jcen{
+    justify-content: center;
+}
+.col{
+    flex-direction: column;
+}
+
+.row{
+    flex-direction: row;
+}
+
+.magic{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}

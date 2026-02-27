@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="utility.css">
+  <title>Slider</title>
+  <style>
+    *{
+      margin: 0;
+      padding: 0;
+    }
+    body{
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      background: linear-gradient(to bottom, black,aqua,black);
+      justify-content: center;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+    
+    .container{
+      height: 40vh;
+      background-color: rgb(248, 234, 190);
+      width: 35vw;
+      display: flex;
+      border-radius: 10px;
+      box-shadow: 4px 2px 20px 0 black;
+      flex-direction: column;
+      justify-content: space-around;
+      align-items: center;
+    }
+    .main{
+      position: relative;
+      bottom: 22%;
+    }
+    .max-min{
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 5px;
+    }
+    input[type="number"]{
+      border: none;
+      border-radius: 10px;
+      height: 40px;
+      padding: 0 10px;
+      margin-left: 5px;
+    }
+    input[type="number"]:focus{
+      border:none;
+      outline: none;
+    }
+    input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+label{
+  font-weight: bold;
+  
+}
+input[type="range"]{
+  cursor: pointer;
+}
+  </style>
+</head>
+<body>
+  <div class="container">
+      <h2>Price slider</h2>
+      <div class="main flex col">
+      <div class="max-min">
+        <div class="flex row acen">
+          <label for="min">Minimum Price</label>
+        <input type="number" name="min" id="min">
+        </div>
+        <div class="col">
+          <label for="max">Maximum Price</label>
+        <input type="number" name="max" id="max">
+        </div>
+      </div>
+      <input type="range" min="0" max="1000" value="200" step="1" id="range">
+      </div>
+
+  </div>
+</body>
+<script>
+  document.getElementById("range").addEventListener("input", ()=>{
+    const value = document.getElementById("range").value
+    document.getElementById("min").value = value
+  })
+  document.getElementById("min").addEventListener("input", ()=>{
+    const value = document.getElementById("min").value
+    if(value>1000){
+      alert("Input exceed")
+    }else{
+      document.getElementById("range").value = value
+
+    }
+  })
+</script>
+</html>
